@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.plcstudy.tcpudp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.plcstudy.tcpudp'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // 고정 서명키: 새로 빌드해도 덮어쓰기 설치(업데이트)가 되도록 항상 같은 키로 서명
+    signingConfigs {
+        plcstudy {
+            storeFile file('plcstudy.keystore')
+            storePassword 'plcstudy123'
+            keyAlias 'plcstudy'
+            keyPassword 'plcstudy123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.plcstudy
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.plcstudy
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
